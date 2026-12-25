@@ -1,0 +1,410 @@
+{
+  "n": 26,
+  "top_k": 3,
+  "hit_at_1": 0.9615,
+  "hit_at_3": 1.0,
+  "mrr": 0.9744,
+  "answer_match_rate": 0.8462,
+  "latency_p50_ms": 11.88,
+  "latency_p95_ms": 18.69,
+  "retrieval_p50_ms": 11.64,
+  "generation_provider": "extractive",
+  "embedding_provider": "local:all-MiniLM-L6-v2",
+  "chunk_size": 600,
+  "chunk_overlap": 100,
+  "timestamp": "2026-12-25T22:44:43Z",
+  "machine": "Linux x86_64, CPU only",
+  "version": "0.1.0",
+  "rows": [
+    {
+      "question": "How many days in advance must flights be booked?",
+      "expected_source": "travel-policy.md",
+      "expected_answer": "14 days",
+      "retrieved": [
+        "travel-policy.md",
+        "support-sla.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 1,
+      "answer": "All flights and hotels must be booked through the internal travel portal at least 14 days before departure. [1] Employees may choose any airline, but economy class is the default for flights under six hours. [1] Business class is permitted only for flights longer than six hours. [1]",
+      "answer_match": true,
+      "latency_ms": 13.35,
+      "retrieval_ms": 12.96
+    },
+    {
+      "question": "What is the nightly hotel cap in high-cost cities like London?",
+      "expected_source": "travel-policy.md",
+      "expected_answer": "260 USD",
+      "retrieved": [
+        "travel-policy.md",
+        "travel-policy.md",
+        "travel-policy.md"
+      ],
+      "rank": 1,
+      "answer": "The nightly hotel cap is 180 USD in most cities and 260 USD in designated high-cost cities (New York, London, Zurich, Tokyo, Singapore). [1] Stays with friends or family are reimbursed at a flat 40 USD per night in lieu of a hotel. [1] Business class is permitted only for flights longer than six hours. [1]",
+      "answer_match": true,
+      "latency_ms": 13.03,
+      "retrieval_ms": 12.73
+    },
+    {
+      "question": "What is the per diem for international travel?",
+      "expected_source": "travel-policy.md",
+      "expected_answer": "75 USD",
+      "retrieved": [
+        "travel-policy.md",
+        "travel-policy.md",
+        "travel-policy.md"
+      ],
+      "rank": 1,
+      "answer": "The daily meal allowance (per diem) is 55 USD for domestic travel and 75 USD for international travel. [1] Per diem covers meals and incidentals; receipts are not required for per diem claims. [1] Stays with friends or family are reimbursed at a flat 40 USD per night in lieu of a hotel. [1]",
+      "answer_match": true,
+      "latency_ms": 11.79,
+      "retrieval_ms": 11.53
+    },
+    {
+      "question": "What is the mileage reimbursement rate for personal vehicles?",
+      "expected_source": "travel-policy.md",
+      "expected_answer": "0.62 USD per mile",
+      "retrieved": [
+        "travel-policy.md",
+        "travel-policy.md",
+        "api-rate-limits.md"
+      ],
+      "rank": 1,
+      "answer": "Mileage for personal vehicles is reimbursed at 0.62 USD per mile. [1] This page explains how rate limiting works for the Northwind public REST API and how clients should behave when they are throttled. [3] Alcohol is never reimbursable. [1]",
+      "answer_match": true,
+      "latency_ms": 22.02,
+      "retrieval_ms": 21.55
+    },
+    {
+      "question": "How long after a trip can I still submit an expense report?",
+      "expected_source": "travel-policy.md",
+      "expected_answer": "30 days",
+      "retrieved": [
+        "travel-policy.md",
+        "travel-policy.md",
+        "data-retention.md"
+      ],
+      "rank": 1,
+      "answer": "Expense reports must be submitted within 30 days of the trip end date through the finance system. [2] Reports submitted after 60 days are rejected automatically. [1] Every expense above 25 USD requires an itemised receipt. [1]",
+      "answer_match": true,
+      "latency_ms": 18.75,
+      "retrieval_ms": 18.51
+    },
+    {
+      "question": "How many requests per minute does the Free plan allow?",
+      "expected_source": "api-rate-limits.md",
+      "expected_answer": "60",
+      "retrieved": [
+        "api-rate-limits.md",
+        "support-sla.md",
+        "api-rate-limits.md"
+      ],
+      "rank": 1,
+      "answer": "The `POST /v1/exports` endpoint is limited to 5 requests per hour on every plan because exports are expensive to generate. [3] Priority | Free plan | Business plan | Enterprise plan [2] Limits are applied per API key, not per IP address. [1]",
+      "answer_match": false,
+      "latency_ms": 13.31,
+      "retrieval_ms": 13.05
+    },
+    {
+      "question": "Which HTTP status code is returned when a client is rate limited?",
+      "expected_source": "api-rate-limits.md",
+      "expected_answer": "429",
+      "retrieved": [
+        "api-rate-limits.md",
+        "api-rate-limits.md",
+        "api-rate-limits.md"
+      ],
+      "rank": 1,
+      "answer": "When a client exceeds its limit the API returns HTTP status 429 Too Many Requests with a JSON body `{\"error\": \"rate_limited\"}` and a `Retry-After` header giving the number of seconds to wait. [3] This page explains how rate limiting works for the Northwind public REST API and how clients should behave when they are throttled. [1] Plan | Requests per minute | Burst | Concurrent connections [1]",
+      "answer_match": true,
+      "latency_ms": 11.98,
+      "retrieval_ms": 11.75
+    },
+    {
+      "question": "Which header tells me when the rate limit window resets?",
+      "expected_source": "api-rate-limits.md",
+      "expected_answer": "X-RateLimit-Reset",
+      "retrieved": [
+        "api-rate-limits.md",
+        "api-rate-limits.md",
+        "api-rate-limits.md"
+      ],
+      "rank": 1,
+      "answer": "When a client exceeds its limit the API returns HTTP status 429 Too Many Requests with a JSON body `{\"error\": \"rate_limited\"}` and a `Retry-After` header giving the number of seconds to wait. [1] `X-RateLimit-Reset`: a Unix timestamp (seconds) at which the window resets. [2] `X-RateLimit-Limit`: the maximum number of requests allowed in the current window. [2]",
+      "answer_match": true,
+      "latency_ms": 11.31,
+      "retrieval_ms": 11.08
+    },
+    {
+      "question": "How many export requests per hour are allowed?",
+      "expected_source": "api-rate-limits.md",
+      "expected_answer": "5 requests per hour",
+      "retrieved": [
+        "api-rate-limits.md",
+        "api-rate-limits.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 1,
+      "answer": "The `POST /v1/exports` endpoint is limited to 5 requests per hour on every plan because exports are expensive to generate. [1] `X-RateLimit-Limit`: the maximum number of requests allowed in the current window. [2] Limits are applied per API key, not per IP address. [2]",
+      "answer_match": true,
+      "latency_ms": 10.43,
+      "retrieval_ms": 10.23
+    },
+    {
+      "question": "How long does the security awareness training take?",
+      "expected_source": "onboarding-guide.md",
+      "expected_answer": "45 minutes",
+      "retrieved": [
+        "onboarding-guide.md",
+        "onboarding-guide.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 1,
+      "answer": "Your first task is to complete the security awareness training in the learning portal, which takes about 45 minutes and must be finished before you are granted production access. [1] Access requests are approved by your team lead and typically take less than one business day. [3] Welcome to the platform engineering team. [1]",
+      "answer_match": true,
+      "latency_ms": 10.67,
+      "retrieval_ms": 10.49
+    },
+    {
+      "question": "When can a new engineer get production database access?",
+      "expected_source": "onboarding-guide.md",
+      "expected_answer": "30 days",
+      "retrieved": [
+        "onboarding-guide.md",
+        "onboarding-guide.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 1,
+      "answer": "Production database access is granted only after the first 30 days and requires a separate request with a written justification. [1] 45 minutes and must be finished before you are granted production access. [1] Every new engineer is paired with an onboarding buddy for the first month. [2]",
+      "answer_match": true,
+      "latency_ms": 10.56,
+      "retrieval_ms": 10.38
+    },
+    {
+      "question": "What command sets up the local development environment in the monorepo?",
+      "expected_source": "onboarding-guide.md",
+      "expected_answer": "make bootstrap",
+      "retrieved": [
+        "onboarding-guide.md",
+        "deployment-process.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 1,
+      "answer": "Clone the `platform` monorepo and run `make bootstrap`. [1] The bootstrap script installs language toolchains, pre-commit hooks and the local Docker compose stack. [1] A full bootstrap takes roughly 20 minutes on a fresh machine. [1]",
+      "answer_match": true,
+      "latency_ms": 10.93,
+      "retrieval_ms": 10.76
+    },
+    {
+      "question": "What time is the daily standup?",
+      "expected_source": "onboarding-guide.md",
+      "expected_answer": "10:00",
+      "retrieved": [
+        "support-sla.md",
+        "support-sla.md",
+        "onboarding-guide.md"
+      ],
+      "rank": 3,
+      "answer": "Phone support is available Monday to Friday, 08:00 to 18:00 Central European Time. [1] This document defines the response and resolution targets for support tickets. [1] Customers can open tickets by email, through the in-app help widget, or by phone (Business and Enterprise plans only). [1]",
+      "answer_match": false,
+      "latency_ms": 10.76,
+      "retrieval_ms": 10.58
+    },
+    {
+      "question": "What is the response target for a SEV1 incident?",
+      "expected_source": "incident-response.md",
+      "expected_answer": "15 minutes",
+      "retrieved": [
+        "incident-response.md",
+        "incident-response.md",
+        "incident-response.md"
+      ],
+      "rank": 1,
+      "answer": "Response target: 15 minutes. [1] Response target: 30 minutes. [1] Response target: next business day. [1]",
+      "answer_match": true,
+      "latency_ms": 10.76,
+      "retrieval_ms": 10.55
+    },
+    {
+      "question": "How do I declare an incident in chat?",
+      "expected_source": "incident-response.md",
+      "expected_answer": "/incident declare",
+      "retrieved": [
+        "incident-response.md",
+        "incident-response.md",
+        "incident-response.md"
+      ],
+      "rank": 1,
+      "answer": "Run `/incident declare` in the chat tool. [1] The **incident commander** coordinates the response and owns communication. [1] Severity is assigned by the on-call engineer at the time of triage and can be changed later by the incident commander. [2]",
+      "answer_match": true,
+      "latency_ms": 10.45,
+      "retrieval_ms": 10.23
+    },
+    {
+      "question": "When is the post-mortem document due after an incident?",
+      "expected_source": "incident-response.md",
+      "expected_answer": "five business days",
+      "retrieved": [
+        "incident-response.md",
+        "incident-response.md",
+        "travel-policy.md"
+      ],
+      "rank": 1,
+      "answer": "A blameless post-mortem document is due within five business days of resolution for every SEV1 and SEV2 incident. [1] The post-mortem must include a timeline, the root cause, customer impact and at least one tracked action item. [1] Severity is assigned by the on-call engineer at the time of triage and can be changed later by the incident commander. [2]",
+      "answer_match": true,
+      "latency_ms": 12.1,
+      "retrieval_ms": 11.8
+    },
+    {
+      "question": "How long are audit logs retained?",
+      "expected_source": "data-retention.md",
+      "expected_answer": "7 years",
+      "retrieved": [
+        "data-retention.md",
+        "data-retention.md",
+        "data-retention.md"
+      ],
+      "rank": 1,
+      "answer": "Audit logs (who did what, when) are retained for 7 years and are immutable. [1] This policy describes how long Northwind keeps different categories of data and how backups are made and tested. [1] Application logs are kept for 30 days in hot storage and 12 months in cold storage. [1]",
+      "answer_match": true,
+      "latency_ms": 11.21,
+      "retrieval_ms": 11.0
+    },
+    {
+      "question": "What is the recovery time objective for restoring the database?",
+      "expected_source": "data-retention.md",
+      "expected_answer": "2 hours",
+      "retrieved": [
+        "data-retention.md",
+        "data-retention.md",
+        "data-retention.md"
+      ],
+      "rank": 1,
+      "answer": "The documented recovery time objective (RTO) is 2 hours and the recovery point objective (RPO) is 5 minutes. [2] The primary PostgreSQL database takes a full snapshot every 24 hours and ships write-ahead logs continuously, which allows point-in-time recovery to any second within the last 14 days. [3] Customers can request deletion of their personal data through the privacy portal. [1]",
+      "answer_match": true,
+      "latency_ms": 10.82,
+      "retrieval_ms": 10.63
+    },
+    {
+      "question": "How often is a backup restore drill performed?",
+      "expected_source": "data-retention.md",
+      "expected_answer": "first Tuesday of every month",
+      "retrieved": [
+        "data-retention.md",
+        "data-retention.md",
+        "data-retention.md"
+      ],
+      "rank": 1,
+      "answer": "A restore drill is performed on the first Tuesday of every month. [1] The drill restores the most recent snapshot into an isolated environment and runs the integrity check suite. [1] Data in backups is purged when the backup itself expires, which is at most 14 days after the deletion request is processed. [2]",
+      "answer_match": true,
+      "latency_ms": 10.77,
+      "retrieval_ms": 10.49
+    },
+    {
+      "question": "Which encryption algorithm is used for backups at rest?",
+      "expected_source": "data-retention.md",
+      "expected_answer": "AES-256",
+      "retrieved": [
+        "data-retention.md",
+        "data-retention.md",
+        "data-retention.md"
+      ],
+      "rank": 1,
+      "answer": "All backups are encrypted at rest with AES-256 using keys managed by the cloud KMS. [1] Data in backups is purged when the backup itself expires, which is at most 14 days after the deletion request is processed. [1] This policy describes how long Northwind keeps different categories of data and how backups are made and tested. [3]",
+      "answer_match": true,
+      "latency_ms": 13.39,
+      "retrieval_ms": 13.15
+    },
+    {
+      "question": "On which days are production releases allowed?",
+      "expected_source": "deployment-process.md",
+      "expected_answer": "Tuesdays and Thursdays",
+      "retrieved": [
+        "deployment-process.md",
+        "onboarding-guide.md",
+        "deployment-process.md"
+      ],
+      "rank": 1,
+      "answer": "No production deploys are allowed on Fridays or on the day before a public holiday, except for emergency hotfixes approved by an engineering manager. [1] Production database access is granted only after the first 30 days and requires a separate request with a written justification. [2] Production deploys are triggered manually by the release captain through the deploy tool. [1]",
+      "answer_match": false,
+      "latency_ms": 11.24,
+      "retrieval_ms": 10.87
+    },
+    {
+      "question": "What percentage of traffic does the canary receive first?",
+      "expected_source": "deployment-process.md",
+      "expected_answer": "5 percent",
+      "retrieved": [
+        "deployment-process.md",
+        "api-rate-limits.md",
+        "support-sla.md"
+      ],
+      "rank": 1,
+      "answer": "Production uses a canary rollout: the new version first receives 5 percent of traffic for 15 minutes. [1] Response time is measured from ticket creation to the first human reply, not to resolution. [3] If the error rate stays below 0.5 percent and p99 latency does not regress by more than 10 percent, the rollout proceeds to 50 percent and then to 100 percent. [1]",
+      "answer_match": true,
+      "latency_ms": 12.6,
+      "retrieval_ms": 12.2
+    },
+    {
+      "question": "Where is a hotfix branch cut from?",
+      "expected_source": "deployment-process.md",
+      "expected_answer": "latest production tag",
+      "retrieved": [
+        "deployment-process.md",
+        "deployment-process.md",
+        "deployment-process.md"
+      ],
+      "rank": 1,
+      "answer": "A hotfix branch is cut from the latest production tag, not from `main`. [1] Every merge to the `main` branch deploys automatically to `dev`. [2] Migrations must be backwards compatible with the previous application version, because the old and new versions run side by side during the canary. [1]",
+      "answer_match": true,
+      "latency_ms": 12.38,
+      "retrieval_ms": 12.02
+    },
+    {
+      "question": "What is the P1 response target for Enterprise customers?",
+      "expected_source": "support-sla.md",
+      "expected_answer": "30 minutes",
+      "retrieved": [
+        "support-sla.md",
+        "support-sla.md",
+        "incident-response.md"
+      ],
+      "rank": 1,
+      "answer": "If a P1 ticket has not received a reply within its target, the customer can escalate by replying with the word ESCALATE in the subject line, which pages the support duty manager. [1] Enterprise customers also have a named technical account manager who can be contacted directly. [1] Response target: 15 minutes. [3]",
+      "answer_match": false,
+      "latency_ms": 12.96,
+      "retrieval_ms": 12.57
+    },
+    {
+      "question": "What are the phone support hours?",
+      "expected_source": "support-sla.md",
+      "expected_answer": "08:00 to 18:00",
+      "retrieved": [
+        "support-sla.md",
+        "support-sla.md",
+        "support-sla.md"
+      ],
+      "rank": 1,
+      "answer": "Phone support is available Monday to Friday, 08:00 to 18:00 Central European Time. [1] This document defines the response and resolution targets for support tickets. [1] Customers can open tickets by email, through the in-app help widget, or by phone (Business and Enterprise plans only). [1]",
+      "answer_match": true,
+      "latency_ms": 17.54,
+      "retrieval_ms": 17.04
+    },
+    {
+      "question": "What customer satisfaction score does the support team target?",
+      "expected_source": "support-sla.md",
+      "expected_answer": "92 percent",
+      "retrieved": [
+        "support-sla.md",
+        "support-sla.md",
+        "support-sla.md"
+      ],
+      "rank": 1,
+      "answer": "The support team targets a customer satisfaction score of at least 92 percent each quarter. [1] If a P1 ticket has not received a reply within its target, the customer can escalate by replying with the word ESCALATE in the subject line, which pages the support duty manager. [1] Every resolved ticket triggers a two-question satisfaction survey. [1]",
+      "answer_match": true,
+      "latency_ms": 18.51,
+      "retrieval_ms": 18.01
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Each JSONL line: {"question": str, "answer": str, "source": str}
 Metrics:
   - hit@1, hit@3: fraction of questions whose expected source appears in the top 1 / 3 hits
   - MRR: mean reciprocal rank of the expected source (0 if absent from top_k)
-  - p50 / p95 end-to-end latency (ms), plus retrieval-only p50
+  - p50 / p95 end-to-end latency (ms) after a warm-up call, plus retrieval-only p50
   - answer_match: fraction of answers containing the expected substring (case-insensitive).
     Reported for every provider; for `extractive` it is only indicative, because that
     provider echoes document sentences rather than composing an answer.
@@ -177,6 +177,8 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
+    warm = pipeline.warmup()  # exclude one-off model load from the latency numbers
+    print(f"model warm-up: {warm:.1f}s (excluded from latency metrics)")
     result = evaluate(pipeline, dataset, top_k=args.top_k)
 
     args.out.mkdir(parents=True, exist_ok=True)

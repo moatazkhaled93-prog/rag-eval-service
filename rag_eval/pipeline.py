@@ -40,6 +40,12 @@ class RagPipeline:
         self.embedder = embedder or get_embedder(self.settings)
         self.generator = generator or select_generator(self.settings)
 
+    def warmup(self) -> float:
+        """Load the embedding model now rather than on the first request. Returns seconds taken."""
+        t0 = time.perf_counter()
+        self.embedder.embed_one("warmup")
+        return time.perf_counter() - t0
+
     def retrieve(self, question: str, top_k: int) -> list[Hit]:
         return self.store.query(self.embedder.embed_one(question), top_k)
 

@@ -32,12 +32,50 @@ _STOPWORDS = {
     "who", "why", "will", "with", "you", "your",
 }  # fmt: skip
 
-_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 
 def _tokens(text: str) -> set[str]:
     words = re.findall(r"[a-z0-9][a-z0-9\-']*", text.lower())
     return {w for w in words if w not in _STOPWORDS and len(w) > 1}
+
+
+def _units(text: str) -> list[str]:
+    """Split chunk text into quotable units: sentences, or single table rows.
+
+    Markdown in the corpus is hard-wrapped, so lines inside a paragraph are joined back
+    together before sentence splitting. Headings and table separator rows are dropped. Units
+    that start with a lowercase letter are usually the tail of a sentence cut by the chunk
+    window and are skipped as well.
+    """
+    units: list[str] = []
+    paragraph: list[str] = []
+
+    def flush() -> None:
+        if paragraph:
+            units.extend(s.strip() for s in _SENTENCE_RE.split(" ".join(paragraph)))
+            paragraph.clear()
+
+    for raw in text.split("\n"):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            flush()
+            continue
+        if line.startswith("|"):
+            flush()
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if any(c and not set(c) <= set("-: ") for c in cells):
+                units.append(" | ".join(cells))
+            continue
+        paragraph.append(line.lstrip("-* ").strip())
+    flush()
+    out = []
+    for u in units:
+        is_row = "|" in u
+        if (not is_row and len(u) < 15) or (not is_row and u[0].islower()):
+            continue
+        out.append(u)
+    return out
 
 
 def _context_block(hits: list[Hit]) -> str:
@@ -63,10 +101,7 @@ class ExtractiveGenerator(Generator):
         q = _tokens(question)
         scored: list[tuple[float, int, str]] = []
         for i, hit in enumerate(hits):
-            for sent in _SENTENCE_RE.split(hit.text):
-                sent = sent.strip().lstrip("#-*| ").strip()
-                if len(sent) < 15:
-                    continue
+            for sent in _units(hit.text):
                 overlap = len(q & _tokens(sent))
                 # Lexical overlap first, then prefer sentences from higher-ranked chunks.
                 score = overlap + hit.score * 0.5 - i * 0.01

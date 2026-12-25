@@ -65,16 +65,20 @@ class HealthResponse(BaseModel):
 
 def create_app(settings: Settings | None = None, pipeline: RagPipeline | None = None) -> FastAPI:
     settings = settings or get_settings()
+    # uvicorn configures only its own loggers; make the app's INFO lines visible too.
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.settings = settings
         app.state.pipeline = pipeline or RagPipeline(settings)
+        warm = app.state.pipeline.warmup()
         log.info(
-            "ready: generator=%s embedder=%s chunks=%d",
+            "ready: generator=%s embedder=%s chunks=%d (model warm-up %.1fs)",
             app.state.pipeline.generator.name,
             app.state.pipeline.embedder.name,
             app.state.pipeline.store.count,
+            warm,
         )
         yield
 

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from rag_eval.ingest import discover_files, ingest_directory
+
 from .conftest import DOCS_DIR
 
 
