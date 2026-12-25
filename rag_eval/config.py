@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     chunk_size: int = 600
     chunk_overlap: int = 100
 
-    # Embeddings: "local" (sentence-transformers) or "openai"
+    # Embeddings: "local" (sentence-transformers), "openai", or "hash" (offline, tests only)
     embedding_provider: str = "local"
     local_embedding_model: str = "all-MiniLM-L6-v2"
     openai_embedding_model: str = "text-embedding-3-small"

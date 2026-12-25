@@ -16,7 +16,7 @@ def test_health(pipeline):
     assert body["status"] == "ok"
     assert body["chunks_indexed"] > 0
     assert body["generation_provider"] == "extractive"
-    assert body["embedding_provider"].startswith("local:")
+    assert body["embedding_provider"] == pipeline.embedder.name
     assert "support-sla.md" in body["sources"]
 
 

@@ -1,17 +1,19 @@
 """Shared fixtures.
 
-The real sentence-transformers model is used for ingestion/API tests (it is small and runs on
-CPU in well under a second per batch once loaded). It is loaded once per session.
+Tests use the offline `HashEmbedder` by default so the suite is hermetic and fast (no model
+download, no network). Set RAG_TEST_REAL_EMBEDDER=1 to run the same tests against the real
+sentence-transformers model instead.
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 
 from rag_eval.config import Settings
-from rag_eval.embeddings import LocalEmbedder
+from rag_eval.embeddings import EmbeddingProvider, HashEmbedder, LocalEmbedder
 from rag_eval.generation import ExtractiveGenerator
 from rag_eval.ingest import ingest_directory
 from rag_eval.pipeline import RagPipeline
@@ -21,8 +23,10 @@ DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
 
 
 @pytest.fixture(scope="session")
-def embedder() -> LocalEmbedder:
-    return LocalEmbedder("all-MiniLM-L6-v2")
+def embedder() -> EmbeddingProvider:
+    if os.environ.get("RAG_TEST_REAL_EMBEDDER") == "1":
+        return LocalEmbedder("all-MiniLM-L6-v2")
+    return HashEmbedder()
 
 
 @pytest.fixture
@@ -43,14 +47,16 @@ def store(settings: Settings) -> VectorStore:
 
 
 @pytest.fixture
-def ingested_store(store: VectorStore, embedder: LocalEmbedder, settings: Settings) -> VectorStore:
+def ingested_store(
+    store: VectorStore, embedder: EmbeddingProvider, settings: Settings
+) -> VectorStore:
     ingest_directory(DOCS_DIR, store, embedder, settings.chunk_size, settings.chunk_overlap)
     return store
 
 
 @pytest.fixture
 def pipeline(
-    settings: Settings, ingested_store: VectorStore, embedder: LocalEmbedder
+    settings: Settings, ingested_store: VectorStore, embedder: EmbeddingProvider
 ) -> RagPipeline:
     return RagPipeline(
         settings=settings,

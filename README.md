@@ -238,9 +238,9 @@ rag_eval/            package (see table above)
 docs/                7 sample documents (invented sample content, clearly fictional)
 evals/qa.jsonl       evaluation dataset
 evals/results/       reference.json is committed; other runs are git-ignored
-tests/               pytest suite (22 tests): chunking, ingestion into a temp Chroma dir,
+tests/               pytest suite (23 tests): chunking, ingestion into a temp Chroma dir,
                      API via TestClient with the extractive provider, evaluation on a tiny set
-.github/workflows/   ruff + pytest on CPU, sentence-transformers model cached between runs
+.github/workflows/   ruff + pytest (hermetic: offline hash embedder, no model download)
 ```
 
 ## Development
@@ -249,5 +249,7 @@ tests/               pytest suite (22 tests): chunking, ingestion into a temp Ch
 make install && make test && make lint
 ```
 
-Tests use the real embedding model on CPU and a temporary Chroma directory per test; the full
+Tests use a deterministic offline `HashEmbedder` (no network, no model download) and a temporary Chroma
+directory per test, so the suite is hermetic and CI is fast. Set `RAG_TEST_REAL_EMBEDDER=1` to run
+the same tests against the real sentence-transformers model. The full
 suite runs in about 20 seconds on a laptop once the model is cached.

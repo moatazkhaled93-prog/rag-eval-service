@@ -48,6 +48,45 @@ class LocalEmbedder(EmbeddingProvider):
         return [v.tolist() for v in vectors]
 
 
+class HashEmbedder(EmbeddingProvider):
+    """Deterministic, dependency-free embedder (hashed unigrams + bigrams, L2-normalised).
+
+    Not semantically meaningful; it exists so tests and smoke checks run offline and fast.
+    """
+
+    _STOPWORDS = frozenset(
+        "a an and are as at be by for from has have in is it of on or that the to was what "
+        "when which who will with your you".split()
+    )
+
+    def __init__(self, dimension: int = 2048) -> None:
+        self.name = f"hash:{dimension}"
+        self.dimension = dimension
+
+    @classmethod
+    def _tokens(cls, text: str) -> list[str]:
+        import re
+
+        return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in cls._STOPWORDS]
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        import hashlib
+        import math
+        from collections import Counter
+
+        out: list[list[float]] = []
+        for text in texts:
+            vec = [0.0] * self.dimension
+            toks = self._tokens(text)
+            bigrams = [f"{a} {b}" for a, b in zip(toks, toks[1:], strict=False)]
+            for gram, count in Counter(toks + bigrams).items():
+                h = int.from_bytes(hashlib.blake2b(gram.encode(), digest_size=8).digest(), "big")
+                vec[h % self.dimension] += math.sqrt(count)  # sublinear term frequency
+            norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+            out.append([v / norm for v in vec])
+        return out
+
+
 class OpenAIEmbedder(EmbeddingProvider):
     """OpenAI embeddings via plain HTTP (no SDK dependency)."""
 
@@ -79,4 +118,6 @@ def get_embedder(settings: Settings | None = None) -> EmbeddingProvider:
         return OpenAIEmbedder(s.openai_api_key, s.openai_embedding_model)
     if s.embedding_provider == "local":
         return LocalEmbedder(s.local_embedding_model)
+    if s.embedding_provider == "hash":
+        return HashEmbedder()
     raise ValueError(f"Unknown embedding provider: {s.embedding_provider!r}")

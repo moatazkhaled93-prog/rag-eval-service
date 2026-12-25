@@ -8,10 +8,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
-      SENTENCE_TRANSFORMERS_HOME: ~/.cache/sentence-transformers
-      HF_HOME: ~/.cache/huggingface
       TOKENIZERS_PARALLELISM: "false"
     steps:
       - uses: actions/checkout@v4
@@ -21,14 +19,6 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: pyproject.toml
-
-      - name: Cache sentence-transformers model
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/sentence-transformers
-            ~/.cache/huggingface
-          key: st-all-MiniLM-L6-v2-${{ runner.os }}-v1
 
       - name: Install (CPU-only torch)
         run: |
@@ -41,5 +31,5 @@ jobs:
           ruff check .
           ruff format --check .
 
-      - name: Test
+      - name: Test (offline hash embedder)
         run: pytest -v

@@ -53,3 +53,15 @@ def test_indices_are_sequential():
 def test_invalid_parameters(size, overlap):
     with pytest.raises(ValueError):
         chunk_text("some text", size, overlap)
+
+
+def test_hash_embedder_is_deterministic_and_normalised():
+    from math import isclose, sqrt
+
+    from rag_eval.embeddings import HashEmbedder
+
+    e = HashEmbedder(dimension=64)
+    a, b = e.embed(["Hotel nightly cap", "hotel nightly cap"])
+    assert a == b
+    assert isclose(sqrt(sum(x * x for x in a)), 1.0, rel_tol=1e-9)
+    assert e.embed([""])[0] == [0.0] * 64
