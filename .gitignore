@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Virtualenv
+.venv/
+
+# Local env
+.env
+
+# Vector store and model caches
+data/
+
+# Evaluation results: keep only the committed reference run
+evals/results/*
+!evals/results/.gitkeep
+!evals/results/reference.json

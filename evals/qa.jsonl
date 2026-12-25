@@ -1,0 +1,26 @@
+{"question": "How many days in advance must flights be booked?", "answer": "14 days", "source": "travel-policy.md"}
+{"question": "What is the nightly hotel cap in high-cost cities like London?", "answer": "260 USD", "source": "travel-policy.md"}
+{"question": "What is the per diem for international travel?", "answer": "75 USD", "source": "travel-policy.md"}
+{"question": "What is the mileage reimbursement rate for personal vehicles?", "answer": "0.62 USD per mile", "source": "travel-policy.md"}
+{"question": "How long after a trip can I still submit an expense report?", "answer": "30 days", "source": "travel-policy.md"}
+{"question": "How many requests per minute does the Free plan allow?", "answer": "60", "source": "api-rate-limits.md"}
+{"question": "Which HTTP status code is returned when a client is rate limited?", "answer": "429", "source": "api-rate-limits.md"}
+{"question": "Which header tells me when the rate limit window resets?", "answer": "X-RateLimit-Reset", "source": "api-rate-limits.md"}
+{"question": "How many export requests per hour are allowed?", "answer": "5 requests per hour", "source": "api-rate-limits.md"}
+{"question": "How long does the security awareness training take?", "answer": "45 minutes", "source": "onboarding-guide.md"}
+{"question": "When can a new engineer get production database access?", "answer": "30 days", "source": "onboarding-guide.md"}
+{"question": "What command sets up the local development environment in the monorepo?", "answer": "make bootstrap", "source": "onboarding-guide.md"}
+{"question": "What time is the daily standup?", "answer": "10:00", "source": "onboarding-guide.md"}
+{"question": "What is the response target for a SEV1 incident?", "answer": "15 minutes", "source": "incident-response.md"}
+{"question": "How do I declare an incident in chat?", "answer": "/incident declare", "source": "incident-response.md"}
+{"question": "When is the post-mortem document due after an incident?", "answer": "five business days", "source": "incident-response.md"}
+{"question": "How long are audit logs retained?", "answer": "7 years", "source": "data-retention.md"}
+{"question": "What is the recovery time objective for restoring the database?", "answer": "2 hours", "source": "data-retention.md"}
+{"question": "How often is a backup restore drill performed?", "answer": "first Tuesday of every month", "source": "data-retention.md"}
+{"question": "Which encryption algorithm is used for backups at rest?", "answer": "AES-256", "source": "data-retention.md"}
+{"question": "On which days are production releases allowed?", "answer": "Tuesdays and Thursdays", "source": "deployment-process.md"}
+{"question": "What percentage of traffic does the canary receive first?", "answer": "5 percent", "source": "deployment-process.md"}
+{"question": "Where is a hotfix branch cut from?", "answer": "latest production tag", "source": "deployment-process.md"}
+{"question": "What is the P1 response target for Enterprise customers?", "answer": "30 minutes", "source": "support-sla.md"}
+{"question": "What are the phone support hours?", "answer": "08:00 to 18:00", "source": "support-sla.md"}
+{"question": "What customer satisfaction score does the support team target?", "answer": "92 percent", "source": "support-sla.md"}
